@@ -122,10 +122,10 @@ select.inp{appearance:none}
 
 <script>
 {
-const KEY='al_painel_v1',PASS='1234';
+const KEY='al_painel_v2',PASS='1234';
 const HRS={0:null,1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,22],6:[8,22]};
 const WDN=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-const DEF_S=[['Corte',40,40],['Cabelo e barba',65,60],['Barba',30,30],['Sobrancelha',15,15],['Corte infantil',35,30],['Pezinho',15,15],['Pigmentação',30,20],['Luzes',80,90],['Platinado',150,120]];
+const DEF_S=[["Corte", 40, 30], ["Corte e Barba", 70, 60], ["Corte, Barba e Sobrancelha", 80, 60], ["Corte e Sobrancelha", 50, 30], ["Corte e Cavanhaque", 60, 60], ["Corte, Cavanhaque e Sobrancelha", 70, 60], ["Corte, Sobrancelha e Bigode", 55, 60], ["Corte + Bigode", 45, 30], ["Corte + Nariz", 60, 30], ["Corte + Nariz + Orelha", 70, 30], ["Pai e Filho", 80, 60], ["Pezinho", 15, 15], ["Barba Tradicional", 30, 30], ["Barba com Vapor de Ozônio", 40, 30], ["Cavanhaque", 20, 30], ["Sobrancelha", 10, 15], ["Depilação de Orelha", 20, 30], ["Depilação Orelha + Nariz", 30, 30], ["Limpeza de Pele", 60, 60], ["Corte e Hidratação", 70, 60], ["Corte e Pigmentação", 70, 60], ["Corte e Relaxamento", 70, 60], ["Corte e Luzes", 80, 120], ["Hidratação Capilar", 30, 30], ["Relaxamento Capilar", 30, 30], ["Relaxamento e Hidratação", 60, 30], ["Luzes", 50, 60], ["Botox", 80, 60], ["Progressiva", 95, 60]];
 const NOMES=['Rafael','Lucas','Gabriel','Matheus','Diego','Thiago','Bruno','Felipe','Caio','Vinícius','Igor','Paulo','Leandro','Renan','André','Gustavo','Kauã','Wesley','Davi','Pedro'];
 const $=s=>document.querySelector(s);
 const pad=n=>String(n).padStart(2,'0');
@@ -171,7 +171,7 @@ function dayList(d){
  if(!h)return '<div class="empty">Barbearia fechada nesse dia.</div>';
  return it.length?'<div class="list">'+it.map(x=>x.html).join('')+'</div>':'<div class="empty">Nenhum horário marcado ainda.</div>'}
 function kpis(d){const A=db.A.filter(a=>a.dia===d&&a.st!=='x');const fat=A.filter(a=>a.st==='f').reduce((s,a)=>s+a.v,0),prev=A.reduce((s,a)=>s+a.v,0);
- const h=HRS[new Date(d+'T12:00').getDay()];let livres=0;if(h){const busy=db.A.filter(a=>a.dia===d&&a.st!=='x').map(a=>[toMin(a.h),toMin(a.h)+a.dur]).concat(db.B.filter(b=>b.dia===d).map(b=>[toMin(b.de),toMin(b.ate)]));for(let m=h[0]*60;m<h[1]*60;m+=30)if(!busy.some(([x,y])=>m<y&&m+30>x))livres++}
+ const h=HRS[new Date(d+'T12:00').getDay()];let livres=0;if(h){const busy=db.A.filter(a=>a.dia===d&&a.st!=='x').map(a=>[toMin(a.h),toMin(a.h)+a.dur]).concat(db.B.filter(b=>b.dia===d).map(b=>[toMin(b.de),toMin(b.ate)])).concat([[720,780]]);for(let m=h[0]*60;m<h[1]*60;m+=30)if(!busy.some(([x,y])=>m<y&&m+30>x))livres++}
  return `<div class="kpis"><div class="kpi"><span>Atendimentos</span><b>${A.length}</b><small>${A.filter(a=>a.st==='f').length} já atendidos</small></div><div class="kpi"><span>Faturado</span><b>${brl(fat)}</b><small>até agora</small></div><div class="kpi"><span>Previsto no dia</span><b>${brl(prev)}</b><small>se todos vierem</small></div><div class="kpi"><span>Horários livres</span><b>${livres}</b><small>de 30 min</small></div></div>`}
 const V={
  hoje(){const d=new Date();return `<h2>Hoje · ${WDN[d.getDay()]}</h2><p class="sub">${pad(d.getDate())}/${pad(d.getMonth()+1)} · tudo que está marcado pra hoje</p>${kpis(today)}<div class="row2"><button class="btn" data-new>+ Novo agendamento</button><button class="btn ghost" data-block>Bloquear horário</button></div>${dayList(today)}`},
@@ -192,7 +192,7 @@ const V={
   <div class="card"><h3>Serviços mais feitos</h3><ul class="top5">${top.map(([n,c])=>`<li><span>${esc(n)}</span><b>${c}x</b></li>`).join('')}</ul></div></div>`}
 };
 function render(){$('#view').innerHTML=V[view]();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view))}
-function slotsFor(d,dur){const h=HRS[new Date(d+'T12:00').getDay()];if(!h)return[];const busy=db.A.filter(a=>a.dia===d&&a.st!=='x').map(a=>[toMin(a.h),toMin(a.h)+a.dur]).concat(db.B.filter(b=>b.dia===d).map(b=>[toMin(b.de),toMin(b.ate)]));const r=[];for(let m=h[0]*60;m+dur<=h[1]*60;m+=30)if(!busy.some(([x,y])=>m<y&&m+dur>x))r.push(hm(m));return r}
+function slotsFor(d,dur){const h=HRS[new Date(d+'T12:00').getDay()];if(!h)return[];const busy=db.A.filter(a=>a.dia===d&&a.st!=='x').map(a=>[toMin(a.h),toMin(a.h)+a.dur]).concat(db.B.filter(b=>b.dia===d).map(b=>[toMin(b.de),toMin(b.ate)])).concat([[720,780]]);const r=[];for(let m=h[0]*60;m+dur<=h[1]*60;m+=30)if(!busy.some(([x,y])=>m<y&&m+dur>x))r.push(hm(m));return r}
 function openNew(){const d=view==='agenda'?dia:today;
  $('#mform').innerHTML=`<h3>Novo agendamento</h3><label class="fld"><span>Cliente</span><input class="inp" name="cli" required placeholder="Nome"></label><label class="fld"><span>WhatsApp</span><input class="inp" name="tel" inputmode="tel" placeholder="(11) 90000-0000"></label><label class="fld"><span>Serviço</span><select class="inp" name="sv">${db.S.map((s,i)=>`<option value="${i}">${esc(s.n)} · ${brl(s.p)}</option>`).join('')}</select></label><label class="fld"><span>Dia</span><input class="inp" type="date" name="dia" value="${d}" required></label><label class="fld"><span>Horário livre</span><select class="inp" name="h" required></select></label><div class="row2" style="margin:14px 0 0"><button class="btn" type="submit">Salvar</button><button class="btn ghost" type="button" data-close>Cancelar</button></div>`;
  const f=$('#mform'),upd=()=>{const s=db.S[f.sv.value],sl=slotsFor(f.dia.value,s.d);f.h.innerHTML=sl.length?sl.map(t=>`<option>${t}</option>`).join(''):'<option value="">Sem horário livre</option>'};f.sv.onchange=upd;f.dia.onchange=upd;upd();

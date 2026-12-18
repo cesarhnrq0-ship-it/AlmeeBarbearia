@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Almee Barbearia · Jardim Ângela, São Paulo</title>
-<meta name="description" content="Almee Barbearia, na R. José Roberto Sáles, Jardim Ângela. Nota 5,0 no Google. Agende seu horário online.">
+<meta name="description" content="Almee Barbearia, na Rua José Roberto Sales, 90, Jardim Capela. Nota 5,0 no Google. Agende seu horário online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,7 +67,7 @@ section{padding:110px 0}
 .sv .row{display:flex;align-items:end;justify-content:space-between;margin-top:auto}
 .sv .price{font-family:Anton;font-size:34px;line-height:1}
 .sv .price small{font-family:Inter;font-size:14px;color:var(--mut);margin-right:4px;font-weight:600}
-.sv button.pick{background:none;border:0;font:700 13.5px Inter;color:var(--gold);cursor:pointer;min-height:36px}
+#pacotes .sv h3{padding-right:96px}.sv .pick{text-decoration:none;background:none;border:0;font:700 13.5px Inter;color:var(--gold);cursor:pointer;min-height:36px}
 .hide{display:none}
 .exp{background:var(--bg2);border-block:1px solid var(--line)}
 .exgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
@@ -165,7 +165,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <header class="nav" id="nav">
  <div class="wrap">
   <a href="#" class="brand"><div class="mark">A</div><div><b>Almee Barbearia</b><small>Jardim Ângela · SP</small></div></a>
-  <nav class="links"><a href="#servicos">Serviços</a><a href="#agendar">Agendar</a><a href="#barbeiros">Equipe</a><a href="#avaliacoes">Avaliações</a><a href="#visite">Localização</a><a href="admin.html">Painel</a></nav>
+  <nav class="links"><a href="#servicos">Serviços</a><a href="#pacotes">Pacotes</a><a href="#agendar">Agendar</a><a href="#barbeiros">Equipe</a><a href="#avaliacoes">Avaliações</a><a href="#visite">Localização</a><a href="admin.html">Painel</a></nav>
   <a class="btn btn-gold" href="#agendar">Agendar</a>
  </div>
 </header>
@@ -197,12 +197,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <div><span class="tag">Serviços</span><h2>Escolha o seu<br><em>estilo</em></h2></div>
    <div class="tabs" id="tabs">
     <button class="on" data-f="all">Todos</button>
-    <button data-f="corte">Corte & Barba</button>
-    <button data-f="quimica">Química e extras</button>
+    <button data-f="corte">Cortes e combos</button>
+    <button data-f="barba">Barba e rosto</button>
+    <button data-f="quimica">Química e tratamentos</button>
    </div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="note">Valores de exemplo para a prévia. A gente ajusta com a tabela de vocês.</p>
+  <p class="note">Tabela atual da Almee. Serviços com "a partir de" podem variar conforme o cabelo.</p>
+ </div>
+</section>
+
+<section id="pacotes" class="exp">
+ <div class="wrap">
+  <div class="svhead rev"><div><span class="tag">Pacotes</span><h2>Corte o mês<br><em>todo</em></h2></div></div>
+  <div class="grid"><div class="sv rev"><span class="badge">seg a qua</span><h3>4 Cortes</h3><div class="meta">1 corte por semana, de segunda a quarta.</div><div class="row"><div class="price"><small>R$</small>105</div><a class="pick pkg" href="#" data-pkg="4 Cortes (seg a qua)">Quero esse →</a></div></div><div class="sv rev"><span class="badge">seg a sáb</span><h3>4 Cortes</h3><div class="meta">1 corte por semana, qualquer dia.</div><div class="row"><div class="price"><small>R$</small>120</div><a class="pick pkg" href="#" data-pkg="4 Cortes (seg a sáb)">Quero esse →</a></div></div><div class="sv rev"><span class="badge">seg a qua</span><h3>4 Corte e Sobrancelha</h3><div class="meta">1 corte e sobrancelha por semana, de segunda a quarta.</div><div class="row"><div class="price"><small>R$</small>140</div><a class="pick pkg" href="#" data-pkg="4 Corte e Sobrancelha (seg a qua)">Quero esse →</a></div></div><div class="sv rev"><span class="badge">seg a qua</span><h3>4 Corte e Cavanhaque</h3><div class="meta">1 corte e cavanhaque por semana, de segunda a quarta.</div><div class="row"><div class="price"><small>R$</small>170</div><a class="pick pkg" href="#" data-pkg="4 Corte e Cavanhaque (seg a qua)">Quero esse →</a></div></div><div class="sv rev"><span class="badge">seg a qua</span><h3>Corte e Barba</h3><div class="meta">1 corte e barba por semana, de segunda a quarta.</div><div class="row"><div class="price"><small>R$</small>170</div><a class="pick pkg" href="#" data-pkg="Corte e Barba (seg a qua)">Quero esse →</a></div></div><div class="sv rev"><span class="badge">seg a sáb</span><h3>4 Corte, Sobrancelha e Bigode</h3><div class="meta">1 por semana, qualquer dia.</div><div class="row"><div class="price"><small>R$</small>170</div><a class="pick pkg" href="#" data-pkg="4 Corte, Sobrancelha e Bigode (seg a sáb)">Quero esse →</a></div></div><div class="sv rev"><span class="badge">seg a sáb</span><h3>4 Corte e Barba</h3><div class="meta">1 corte e barba por semana, qualquer dia.</div><div class="row"><div class="price"><small>R$</small>215</div><a class="pick pkg" href="#" data-pkg="4 Corte e Barba (seg a sáb)">Quero esse →</a></div></div><div class="sv rev"><span class="badge">seg a qua</span><h3>4 Corte, Barba e Sobrancelha</h3><div class="meta">1 por semana, de segunda a quarta.</div><div class="row"><div class="price"><small>R$</small>220</div><a class="pick pkg" href="#" data-pkg="4 Corte, Barba e Sobrancelha (seg a qua)">Quero esse →</a></div></div></div>
+  <p class="note">Vale 1 atendimento por semana. Se não agendar ou não comparecer na semana, o serviço daquela semana é perdido.</p>
  </div>
 </section>
 
@@ -240,7 +249,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="amen rev">
    <div class="am"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg><b>Nota 5,0</b><span>Todas as avaliações no Google</span></div>
    <div class="am"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Hora marcada</b><span>Escolhe o horário e chega na hora</span></div>
-   <div class="am"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><b>Bebidas e petiscos</b><span>Com som ambiente enquanto espera</span></div>
+   <div class="am"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><b>Pacotes mensais</b><span>4 cortes a partir de R$ 105</span></div>
    <div class="am"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Seg a sáb</b><span>Sexta e sábado até 22h</span></div>
   </div>
  </div>
@@ -277,11 +286,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h3>Horário de atendimento</h3>
     <ul class="hrs" id="hrs"></ul>
     <h3 style="margin-top:28px">Formas de pagamento</h3>
-    <div class="pay"><span>PIX</span><span>Cartão</span><span>Dinheiro</span></div>
+    <div class="pay"><span>PIX</span><span>Crédito</span><span>Débito</span><span>Dinheiro</span></div>
    </div>
    <div class="map rev">
-    <iframe title="Mapa da Almee Barbearia" loading="lazy" src="https://www.google.com/maps?q=Almee+Barbearia,+R.+Jos%C3%A9+Roberto+S%C3%A1les+-+Jardim+%C3%82ngela,+S%C3%A3o+Paulo&output=embed"></iframe>
-    <div class="addr"><div><b>R. José Roberto Sáles</b><span>Jardim Ângela · São Paulo</span></div><a class="btn btn-gold" id="route" style="padding:11px 18px;font-size:14px;width:auto" target="_blank" rel="noopener">Como chegar</a></div>
+    <iframe title="Mapa da Almee Barbearia" loading="lazy" src="https://www.google.com/maps?q=Almee+Barbearia,+Rua+Jos%C3%A9+Roberto+Sales,+90+-+Jardim+Capela,+S%C3%A3o+Paulo&output=embed"></iframe>
+    <div class="addr"><div><b>Rua José Roberto Sales, 90</b><span>Jardim Capela · São Paulo</span></div><a class="btn btn-gold" id="route" style="padding:11px 18px;font-size:14px;width:auto" target="_blank" rel="noopener">Como chegar</a></div>
    </div>
   </div>
  </div>
@@ -299,7 +308,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </section>
 
-<footer><div class="wrap"><span>© 2026 Almee Barbearia · R. José Roberto Sáles · Jardim Ângela, SP</span><span>(11) 96310-5882 · <a href="admin.html" style="color:inherit;text-decoration:underline">Área do barbeiro</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Almee Barbearia · Rua José Roberto Sales, 90 · Jardim Capela, SP</span><span>(11) 96310-5882 · <a href="admin.html" style="color:inherit;text-decoration:underline">Área do barbeiro</a></span></div></footer>
 
 <div class="temas"><button type="button" id="tbtn" aria-expanded="false"><i></i>Escolher cores</button>
 <div class="tpanel" id="tpanel" hidden><b>Qual combinação você prefere?</b><div id="tlist"></div></div></div>
@@ -307,12 +316,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <script>
 {
 const WA='5511963105882';
-const ADDR='Almee Barbearia, R. José Roberto Sáles - Jardim Ângela, São Paulo - SP, 04960-090';
-const S=[['Corte','corte',40,40,'',0,0],['Cabelo e barba','corte',65,60,'Mais pedido',1,0],['Barba','corte',30,30,'',0,0],['Sobrancelha','corte',15,15,'',0,0],['Corte infantil','corte',35,30,'',0,0],['Pezinho','corte',15,15,'',0,0],['Pigmentação','quimica',30,20,'',0,0],['Luzes','quimica',80,90,'',0,1],['Platinado','quimica',null,120,'Destaque',1,0]];
+const ADDR='Almee Barbearia, Rua José Roberto Sales, 90 - Jardim Capela, São Paulo - SP, 04960-090';
+const S=[["Corte", "corte", 40, 30, "", 0, 0], ["Corte e Barba", "corte", 70, 60, "", 0, 0], ["Corte, Barba e Sobrancelha", "corte", 80, 60, "", 0, 0], ["Corte e Sobrancelha", "corte", 50, 30, "", 0, 0], ["Corte e Cavanhaque", "corte", 60, 60, "", 0, 0], ["Corte, Cavanhaque e Sobrancelha", "corte", 70, 60, "", 0, 0], ["Corte, Sobrancelha e Bigode", "corte", 55, 60, "", 0, 0], ["Corte + Bigode", "corte", 45, 30, "", 0, 0], ["Corte + Nariz", "corte", 60, 30, "", 0, 0], ["Corte + Nariz + Orelha", "corte", 70, 30, "", 0, 0], ["Pai e Filho", "corte", 80, 60, "", 0, 0], ["Pezinho", "corte", 15, 15, "", 0, 0], ["Barba Tradicional", "barba", 30, 30, "", 0, 0], ["Barba com Vapor de Ozônio", "barba", 40, 30, "", 0, 0], ["Cavanhaque", "barba", 20, 30, "", 0, 0], ["Sobrancelha", "barba", 10, 15, "", 0, 0], ["Depilação de Orelha", "barba", 20, 30, "", 0, 0], ["Depilação Orelha + Nariz", "barba", 30, 30, "", 0, 0], ["Limpeza de Pele", "barba", 60, 60, "", 0, 0], ["Corte e Hidratação", "quimica", 70, 60, "", 0, 0], ["Corte e Pigmentação", "quimica", 70, 60, "", 0, 0], ["Corte e Relaxamento", "quimica", 70, 60, "", 0, 0], ["Corte e Luzes", "quimica", 80, 120, "", 0, 1], ["Hidratação Capilar", "quimica", 30, 30, "", 0, 0], ["Relaxamento Capilar", "quimica", 30, 30, "", 0, 1], ["Relaxamento e Hidratação", "quimica", 60, 30, "", 0, 0], ["Luzes", "quimica", 50, 60, "", 0, 1], ["Botox", "quimica", 80, 60, "", 0, 1], ["Progressiva", "quimica", 95, 60, "", 0, 1]];
 try{const o=JSON.parse(localStorage.getItem('al_servicos')||'null');if(o)o.forEach((x,i)=>{if(S[i]){S[i][0]=x.n;S[i][2]=x.p;S[i][3]=x.d}else S.push([x.n,'quimica',x.p,x.d,'',0,0])})}catch(e){}
 const preco=s=>s[2]===null?'A combinar':(s[6]?'a partir de ':'')+'R$ '+s[2];
-const B=[{id:'da',n:'Danilo',d:'Citado pelos clientes pela simpatia e pela paciência, inclusive com corte infantil.'},{id:'b2',n:'Barbeiro 2',d:'O cliente escolhe com quem quer cortar na hora de agendar.'}];
-const HRS={0:null,1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,22],6:[8,22]};
+const B=[{id:'da',n:'Danilo',d:'Citado pelos clientes pela simpatia, pelo capricho e pela paciência, inclusive com a criançada.'}];
+const HRS={0:null,1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,22],6:[8,22]};const ALM=[12,13];
 const WDN=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const $=s=>document.querySelector(s);
 const pad=n=>String(n).padStart(2,'0');const fh=x=>pad(Math.floor(x))+':'+pad(Math.round((x%1)*60));
@@ -320,20 +329,21 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dur=m=>m>=60?(m%60?Math.floor(m/60)+'h'+pad(m%60):m/60+'h'):m+' min';
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-const st={sv:null,bar:null,day:null,t:null};
+const st={sv:null,bar:null,day:null,t:null};if(B.length===1)st.bar=B[0].id;
 const clock='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 $('#grid').innerHTML=S.map((s,i)=>`<div class="sv rev${s[5]?' feat':''}" data-c="${s[1]}">${s[4]?`<span class="badge">${s[4]}</span>`:''}<h3>${s[0]}</h3><div class="meta">${clock}${dur(s[3])}</div><div class="row"><div class="price">${s[2]===null?'<small>a combinar</small>':(s[6]?'<small>a partir de</small><br>':'')+'<small>R$</small>'+s[2]}</div><button type="button" class="pick" data-pick="${i}">Agendar →</button></div></div>`).join('');
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;document.querySelectorAll('.sv').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f))});
 $('#team').innerHTML=B.map(b=>`<div class="bar rev"><div class="av">${b.n[0]}</div><div><h3>${b.n}</h3><p>${b.d}</p><a href="#agendar" data-pbar="${b.id}">Agendar →</a></div></div>`).join('');
 const today=new Date().getDay();
-$('#hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<li class="${i===today?'today':''}${HRS[i]?'':' off'}"><span>${WDN[i]}${i===today?' · hoje':''}</span><span>${HRS[i]?fh(HRS[i][0])+' – '+fh(HRS[i][1]):'Fechado'}</span></li>`).join('');
-const w=['Almee Barbearia','Corte','Barba','Sobrancelha','Corte infantil','Hora marcada','Jardim Ângela','Nota 5,0'];
+$('#hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<li class="${i===today?'today':''}${HRS[i]?'':' off'}"><span>${WDN[i]}${i===today?' · hoje':''}</span><span>${HRS[i]?fh(HRS[i][0])+' – '+fh(ALM[0])+' · '+fh(ALM[1])+' – '+fh(HRS[i][1]):'Fechado'}</span></li>`).join('');
+const w=['Almee Barbearia','Corte','Barba','Sobrancelha','Pai e Filho','Pacotes','Hora marcada','Jardim Ângela','Nota 5,0'];
 $('#track').innerHTML=[...w,...w].map(x=>`<span>${x}</span><i>✦</i>`).join('');
 document.querySelectorAll('.wa').forEach(a=>a.href=wa('Olá! Vi o site da Almee e queria tirar uma dúvida.'));
+document.querySelectorAll('.pkg').forEach(a=>{a.href=wa('Olá! Tenho interesse no pacote '+a.dataset.pkg+' da Almee.');a.target='_blank'});
 $('#route').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(ADDR);
 const days=[];{const n=new Date();for(let i=0;i<14;i++)days.push(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i))}
 function taken(bar,day){const out=[];const seed=(day.split('-').reduce((a,b)=>a+ +b,0)+bar.charCodeAt(0))%5;[[11,60],[13,30],[15,60],[17,30],[12,30],[18,45]].forEach(([h,m],i)=>{if((i+seed)%3===0)out.push([h*60,h*60+m])});return out}
-function slots(){if(st.sv===null||!st.bar||!st.day)return null;const d=new Date(st.day+'T12:00'),h=HRS[d.getDay()];if(!h)return[];const len=S[st.sv][3],bz=taken(st.bar,st.day),n=new Date(),isT=st.day===ymd(n),nm=n.getHours()*60+n.getMinutes(),r=[];for(let m=h[0]*60;m+len<=h[1]*60;m+=30)r.push([pad(Math.floor(m/60))+':'+pad(m%60),!bz.some(([a,b])=>m<b&&m+len>a)&&!(isT&&m<nm+30)]);return r}
+function slots(){if(st.sv===null||!st.bar||!st.day)return null;const d=new Date(st.day+'T12:00'),h=HRS[d.getDay()];if(!h)return[];const len=S[st.sv][3],bz=taken(st.bar,st.day),n=new Date(),isT=st.day===ymd(n),nm=n.getHours()*60+n.getMinutes(),r=[];for(let m=h[0]*60;m+len<=h[1]*60;m+=30)r.push([pad(Math.floor(m/60))+':'+pad(m%60),!(m<ALM[1]*60&&m+len>ALM[0]*60)&&!bz.some(([a,b])=>m<b&&m+len>a)&&!(isT&&m<nm+30)]);return r}
 function render(){
  $('#pSvc').innerHTML=S.map((s,i)=>`<button type="button" class="chip" data-sv="${i}" aria-pressed="${st.sv===i}">${s[0]} · ${s[2]===null?'a combinar':'R$'+s[2]}</button>`).join('');
  $('#pBar').innerHTML=B.map(b=>`<button type="button" class="chip" data-bar="${b.id}" aria-pressed="${st.bar===b.id}">${b.n}</button>`).join('');
